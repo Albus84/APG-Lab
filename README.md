@@ -4,9 +4,9 @@
 
 Monté APG-Lab en casa para poner en práctica lo que aprendía en Administración de Sistemas Informáticos en Red (ASIR). Empecé con un servidor Debian y un objetivo concreto, alojar [mi web](https://apglab.es/) y gestionar el correo de mi propio dominio. El laboratorio acabó convirtiéndose en mi proyecto de fin de ciclo.
 
-Una de las primeras lecciones fue que **un servidor puede estar encendido y la web seguir inaccesible**. Después de un corte de luz, el servidor seguía funcionando gracias a la batería de respaldo. El router, en cambio, se había reiniciado y la dirección de Internet había cambiado. Hasta que se actualizaron los registros del dominio, la web seguía apuntando a la dirección anterior.
+Al abrir la web y el correo a Internet, quise saber qué ocurría cuando alguien intentaba acceder sin permiso. Para seguir cada intento desde la primera petición hasta el bloqueo, desarrollé una herramienta en Python que reúne la actividad de los servicios, las alertas y los bloqueos en un informe diario.
 
-Aquí documento cómo se relacionan los servicios, qué decisiones tomé y cómo compruebo si una mejora funciona.
+Uno de esos informes me llevó a investigar por qué un bloqueo había durado **una hora en lugar de las 24 previstas**. Fail2Ban, la herramienta que uso para bloquear accesos sospechosos, había registrado la reincidencia sin aplicar la penalización completa. Reproduje el fallo en una prueba aislada y compartí los resultados con el mantenedor de Fail2Ban, que confirmó la causa e incorporó una [corrección al proyecto](https://github.com/fail2ban/fail2ban/commit/fa46f2c5e6c6577da097c2d9efdfe9c4f1b66ec0).
 
 ## Cómo encaja cada pieza
 
